@@ -1,0 +1,20 @@
+<h1 class="alert alert-success">{{ totalPrice }}</h1>
+<h2>Selected Category : {{ selectedCategory }}</h2>
+<div class="mb-3">
+  <select class="form-select" name="category" id="category" [(ngModel)]="selectedCategory">
+    <option *ngFor="let category of categories" [value]="category.name">{{ category.name }}</option>
+  </select>
+</div>
+<div class="card-deck row row-cols-3">
+  <div class="card" *ngFor="let product of products">
+    <img class="card-img-top" [src]="product.image" alt="Card image cap" />
+    <div class="card-body">
+      <h5 class="card-title">{{ product.name }}</h5>
+      <p class="card-text">
+        {{ product.description }}
+      </p>
+      <input type="number" #quantity />
+      <button class="btn btn-success" (click)="buy(product.price, +quantity.value)">buy</button>
+    </div>
+  </div>
+</div>
