@@ -14,7 +14,7 @@ export class Products {
   products: Iproduct[];
   totalPrice: number;
   categories: Icategory[];
-  selectedCategory: number = 0;
+  selectedCategory: number = 1;
 
   constructor() {
     this.products = [
@@ -23,9 +23,9 @@ export class Products {
         name: 'Product1',
         price: 100,
         image: 'https://placehold.co/300x200?text=Product1',
-        stock: 10,
+        stock: 0,
         description: 'Product1 description',
-        catId: '1',
+        catId: 1,
       },
       {
         id: 2,
@@ -34,7 +34,7 @@ export class Products {
         image: 'https://placehold.co/300x200?text=Product2',
         stock: 10,
         description: 'Product1 description',
-        catId: '1',
+        catId: 1,
       },
       {
         id: 3,
@@ -43,7 +43,7 @@ export class Products {
         image: 'https://placehold.co/300x200?text=Product3',
         stock: 10,
         description: 'Product1 description',
-        catId: '2',
+        catId: 2,
       },
       {
         id: 4,
@@ -52,7 +52,7 @@ export class Products {
         image: 'https://placehold.co/300x200?text=Product4',
         stock: 10,
         description: 'Product1 description',
-        catId: '2',
+        catId: 2,
       },
       {
         id: 5,
@@ -61,7 +61,7 @@ export class Products {
         image: 'https://placehold.co/300x200?text=Product5',
         stock: 10,
         description: 'Product1 description',
-        catId: '3',
+        catId: 3,
       },
       {
         id: 6,
@@ -70,7 +70,7 @@ export class Products {
         image: 'https://placehold.co/300x200?text=Product6',
         stock: 10,
         description: 'Product1 description',
-        catId: '3',
+        catId: 3,
       },
     ];
     this.totalPrice = 0;
@@ -92,5 +92,8 @@ export class Products {
 
   buy(price: number, quantity: number) {
     this.totalPrice += price * quantity;
+  }
+  trackItem(index: number, item: Iproduct) {
+    return item.id;
   }
 }

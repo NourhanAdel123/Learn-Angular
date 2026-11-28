@@ -4,6 +4,6 @@ export interface Iproduct {
   price: number;
   stock: number;
   image: string;
-  catId: string;
+  catId: number;
   description: string;
 }
