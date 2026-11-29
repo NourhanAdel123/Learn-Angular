@@ -7,7 +7,7 @@ import { Order } from './components/order/order';
 
 @Component({
   selector: 'app-root',
-  imports: [Header, Footer, Order],
+  imports: [Header, Footer, Order, RouterOutlet],
   templateUrl: './app.html',
   styleUrl: './app.css',
 })
