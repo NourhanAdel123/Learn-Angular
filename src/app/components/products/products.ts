@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, EventEmitter, Input, OnChanges, Output } from '@angular/core';
 import { Iproduct } from '../../models/iproduct';
 import { CommonModule } from '@angular/common';
 import { Icategory } from '../../models/icategory';
@@ -10,11 +10,12 @@ import { FormsModule } from '@angular/forms';
   templateUrl: './products.html',
   styleUrl: './products.css',
 })
-export class Products {
+export class Products implements OnChanges {
   products: Iproduct[];
   totalPrice: number;
-  categories: Icategory[];
-  selectedCategory: number = 1;
+  filteredproducts: Iproduct[];
+  @Input() reciviedCatId: number = 0;
+  @Output() onTotalPriceChanged: EventEmitter<number>;
 
   constructor() {
     this.products = [
@@ -74,26 +75,25 @@ export class Products {
       },
     ];
     this.totalPrice = 0;
-    this.categories = [
-      {
-        id: 1,
-        name: 'Category1',
-      },
-      {
-        id: 2,
-        name: 'Category2',
-      },
-      {
-        id: 3,
-        name: 'Category3',
-      },
-    ];
+    this.filteredproducts = this.products;
+    this.onTotalPriceChanged = new EventEmitter<number>();
+  }
+  ngOnChanges() {
+    this.filterproducts();
   }
 
   buy(price: number, quantity: number) {
     this.totalPrice += price * quantity;
+    this.onTotalPriceChanged.emit(this.totalPrice);
   }
   trackItem(index: number, item: Iproduct) {
     return item.id;
+  }
+  filterproducts() {
+    if (this.reciviedCatId == 0) {
+      this.filteredproducts = this.products;
+    } else {
+      this.filteredproducts = this.products.filter((prodct) => prodct.catId == this.reciviedCatId);
+    }
   }
 }

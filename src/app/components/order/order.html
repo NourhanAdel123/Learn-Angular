@@ -1,0 +1,21 @@
+<select
+  class="form-select"
+  (change)="filterproducts()"
+  name="category"
+  id="category"
+  [(ngModel)]="selectedCategory"
+>
+  <option value="0">All</option>
+  <option *ngFor="let category of categories" [value]="category.id">
+    {{ category.name }}
+  </option>
+</select>
+
+<app-products
+  [reciviedCatId]="selectedCategory"
+  (onTotalPriceChanged)="clacTotalPrice($event)"
+></app-products>
+
+<h2>{{ recievedTotalPrice }}</h2>
+
+<input type="text" #myInput />
