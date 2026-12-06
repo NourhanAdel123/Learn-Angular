@@ -10,7 +10,7 @@ import { Products } from '../products/products';
   templateUrl: './order.html',
   styleUrl: './order.css',
 })
-export class Order implements AfterViewInit {
+export class Order {
   categories: Icategory[];
   selectedCategory: number = 0;
   recievedTotalPrice: number = 0;

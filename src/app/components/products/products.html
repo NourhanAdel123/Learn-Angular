@@ -10,8 +10,9 @@
           <p class="card-text">
             {{ product.description }}
           </p>
-          <input type="number" #quantity />
-          <button class="btn btn-success" (click)="buy(product.price, +quantity.value)">buy</button>
+          <!-- <input type="number" #quantity />
+          <button class="btn btn-success" (click)="buy(product.price, +quantity.value)">buy</button> -->
+          <button (click)="viewDetails(product.id)">Show Details</button>
         </div>
       </div>
     </div>
