@@ -1,1 +1,15 @@
-<p>about works!</p>
+<h2>Count: {{ count() }}</h2>
+
+<button (click)="increase()">+</button>
+
+<button (click)="decrease()">-</button>
+
+<div>
+  @for (prd of products(); track prd.name) {
+    <div>
+      <h3>{{ prd.name }} {{ prd.price }} {{ prd.quantity }}</h3>
+    </div>
+  }
+</div>
+
+<h2>totalPrice: {{ totalPrice() }}</h2>

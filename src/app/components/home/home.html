@@ -1,1 +1,3 @@
-<p>home works!</p>
+<p>home works!{{ counter | async }}</p>
+<button class="btn btn-success" (click)="increaseCounter()">+</button>
+<button class="btn btn-success" (click)="decreaseCounter()">-</button>
