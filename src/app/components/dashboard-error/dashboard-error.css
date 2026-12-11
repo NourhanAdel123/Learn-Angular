@@ -1,0 +1,64 @@
+.dashboard-error-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  background-color: #ffffff;
+  border: 1px solid #e4eaf3;
+  border-radius: 16px;
+  padding: 48px;
+  gap: 24px;
+  width: 512px;
+  max-width: 100%;
+  height: auto;
+  margin-inline: auto;
+  box-shadow: 0 2px 12px rgba(15, 23, 42, 0.03);
+}
+
+.dashboard-error-img {
+  width: 180px;
+  max-width: 100%;
+  height: auto;
+  display: block;
+  user-select: none;
+}
+
+.dashboard-error-message {
+  color: #15253e;
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.5;
+  margin: 0;
+}
+
+.dashboard-error-btn {
+  background-color: #0f818c;
+  color: #ffffff;
+  border: none;
+  border-radius: 12px;
+  padding: 12px 28px;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.5;
+  cursor: pointer;
+  transition:
+    background-color 0.2s ease,
+    transform 0.15s ease,
+    box-shadow 0.2s ease;
+}
+
+.dashboard-error-btn:hover {
+  background-color: #0e626a;
+  box-shadow: 0 4px 12px rgba(19, 122, 132, 0.22);
+}
+
+.dashboard-error-btn:active {
+  transform: translateY(1px);
+  background-color: #0b4f56;
+}
+
+.dashboard-error-btn:focus-visible {
+  outline: 3px solid rgba(19, 122, 132, 0.35);
+  outline-offset: 2px;
+}

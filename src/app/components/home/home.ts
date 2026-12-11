@@ -3,6 +3,7 @@ import { Component } from '@angular/core';
 import { Store, createSelector } from '@ngrx/store';
 import { Observable } from 'rxjs';
 import { increaseCounter, decreaseCounter } from '../../store/counter/counter.action';
+import { DashboardError } from '../dashboard-error/dashboard-error';
 interface AppState {
   counter: number;
   language: string;
@@ -13,7 +14,7 @@ const selectCounter = createSelector(
 );
 @Component({
   selector: 'app-home',
-  imports: [AsyncPipe],
+  imports: [AsyncPipe, DashboardError],
   templateUrl: './home.html',
   styleUrl: './home.css',
 })

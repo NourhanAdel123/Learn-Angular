@@ -8,6 +8,7 @@ import { Order } from './components/order/order';
 import { Register } from './components/register/register';
 
 export const routes: Routes = [
+  { path: '', component: Home },
   { path: 'Home', component: Home },
   { path: 'About', component: About },
   {
