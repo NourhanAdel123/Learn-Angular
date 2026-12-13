@@ -1,0 +1,12 @@
+{
+  "HOME": {
+    "TITLE": "Home works!",
+    "COUNTER": "Counter"
+  },
+  "DASHBOARD_ERROR": {
+    "ARIA_LABEL": "Dashboard error",
+    "IMAGE_ALT": "An unexpected error occurred",
+    "MESSAGE": "An unexpected error occurred. Please try again later.",
+    "HOME_BUTTON": "Go to Home"
+  }
+}

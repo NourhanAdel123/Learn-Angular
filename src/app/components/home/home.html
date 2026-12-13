@@ -1,6 +1,24 @@
-<p>home works!{{ counter | async }}</p>
-<button class="btn btn-success" (click)="increaseCounter()">+</button>
-<button class="btn btn-success" (click)="decreaseCounter()">-</button>
+<p>{{ 'HOME.TITLE' | translate }} {{ counter | async }}</p>
+<div class="d-flex gap-2">
+  <button class="btn btn-success" (click)="increaseCounter()">+</button>
+  <button class="btn btn-success" (click)="decreaseCounter()">-</button>
+  <button
+    type="button"
+    class="btn btn-outline-primary"
+    [class.active]="currentLang === 'en'"
+    (click)="useLanguage('en')"
+  >
+    EN
+  </button>
+  <button
+    type="button"
+    class="btn btn-outline-primary"
+    [class.active]="currentLang === 'ar'"
+    (click)="useLanguage('ar')"
+  >
+    AR
+  </button>
+</div>
 <div class="mt-4">
   <app-dashboard-error></app-dashboard-error>
 </div>

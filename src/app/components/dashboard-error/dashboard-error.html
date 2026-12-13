@@ -1,9 +1,11 @@
-<section class="dashboard-error-card" dir="rtl" aria-label="خطأ في لوحة التحكم">
+<section class="dashboard-error-card" [attr.aria-label]="'DASHBOARD_ERROR.ARIA_LABEL' | translate">
   <img
     src="assets/images/dashboard-error.png"
-    alt="حدث خطأ غير متوقع"
+    [alt]="'DASHBOARD_ERROR.IMAGE_ALT' | translate"
     class="dashboard-error-img"
   />
-  <p class="dashboard-error-message">حدث خطأ غير متوقع. يرجى المحاولة لاحقًا</p>
-  <button type="button" class="dashboard-error-btn" routerLink="/">الذهاب للرئيسية</button>
+  <p class="dashboard-error-message">{{ 'DASHBOARD_ERROR.MESSAGE' | translate }}</p>
+  <button type="button" class="dashboard-error-btn" routerLink="/">
+    {{ 'DASHBOARD_ERROR.HOME_BUTTON' | translate }}
+  </button>
 </section>

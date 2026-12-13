@@ -1,10 +1,11 @@
 import { Component, signal } from '@angular/core';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { RouterOutlet } from '@angular/router';
 import { Header } from './components/header/header';
 import { Footer } from './components/footer/footer';
-import { Products } from './components/products/products';
 import { Order } from './components/order/order';
 import { createSelector, Store } from '@ngrx/store';
+import { TranslateService } from '@ngx-translate/core';
 import { Observable } from 'rxjs';
 interface AppState {
   counter: number;
@@ -25,8 +26,15 @@ export class App {
   currentLang: Observable<string>;
   lang!: string;
 
-  constructor(private store: Store<{ counter: number; language: string }>) {
+  constructor(
+    private store: Store<{ counter: number; language: string }>,
+    private translate: TranslateService,
+  ) {
+    this.translate.addLangs(['ar', 'en']);
     this.currentLang = this.store.select(selectLanguage);
-    this.currentLang.subscribe((val) => (this.lang = val));
+    this.currentLang.pipe(takeUntilDestroyed()).subscribe((val) => {
+      this.lang = val;
+      this.translate.use(val);
+    });
   }
 }
